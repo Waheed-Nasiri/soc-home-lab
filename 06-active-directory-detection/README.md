@@ -63,7 +63,27 @@ This detection is a starting point for investigation, not a standalone indicator
 
 ## Evidence
 
-Screenshots and the SPL query will be added to this directory as validation evidence.
+
+## Evidence
+
+### 1. Splunk Search Results
+
+The search identifies Windows Event ID 4672 events in the lab.
+
+![AD-004 Splunk Search](screenshots/AD-004-splunk-search.png)
+
+### 2. Alert Configuration
+
+The alert is scheduled to run every five minutes and triggers when the number of results is greater than zero.
+
+![AD-004 Alert Configuration](screenshots/AD-004-alert-configuration.png)
+
+### 3. Triggered Alert
+
+The screenshot shows the AD-004 alert after successful automatic triggering in Splunk.
+
+![AD-004 Triggered Alert](screenshots/AD-004-triggered-alert.png)
+
 
 ## Skills Demonstrated
 
