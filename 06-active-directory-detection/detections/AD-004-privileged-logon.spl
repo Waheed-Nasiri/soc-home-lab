@@ -1,0 +1,4 @@
+index=* EventCode=4672 earliest=-5m@m latest=now
+| eval detection="AD-004 - Privileged Logon Detection"
+| table _time host EventCode detection _raw
+| sort 0 - _time
