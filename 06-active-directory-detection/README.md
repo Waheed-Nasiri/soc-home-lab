@@ -117,6 +117,11 @@ The detection query was tested in the lab using a successful RDP logon event.
 
 ---
 
+### Evidence
+
+![AD-005 — RDP Logon Detection](screenshots/AD-005-rdp-logon-detection.png)
+
+
 ## AD-006 — Failed Logon Detection
 
 ### Objective
@@ -154,6 +159,10 @@ The query was tested against available Event ID 4625 records in the lab. The sea
 
 ---
 
+### Evidence
+
+![AD-006 — Failed Logon Detection](screenshots/AD-006-failed-logon-detection.png)
+
 ## AD-007 — Potential Brute Force Detection
 
 ### Objective
@@ -184,6 +193,10 @@ This behavior is a detection signal and does not by itself prove that an actual 
 
 [`AD-007-potential-brute-force.spl`](detections/AD-007-potential-brute-force.spl)
 
+
+### Evidence
+
+![AD-007 — Potential Brute Force](screenshots/AD-007-potential-brute-force.png)
 
 ## Skills Demonstrated
 
