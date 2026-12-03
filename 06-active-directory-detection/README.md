@@ -22,6 +22,9 @@ The objective is to build practical defensive security skills through event anal
 | AD-002 | Failed Logon Investigation | 4625 | See individual detection documentation |
 | AD-003 | Kerberoasting Detection | 4769 | See individual detection documentation |
 | AD-004 | Privileged Logon Detection | 4672 | Tested — scheduled alert triggered |
+| AD-005 | RDP Logon Detection | 4624 (Logon Type 10) | Tested — query validated |
+| AD-006 | Failed Logon Detection | 4625 | Tested — query validated |
+| AD-007 | Potential Brute Force Detection | 4625 | Tested — 13 failed attempts observed |
 
 *Detection status and event mappings should be confirmed against each implemented SPL rule.*
 
