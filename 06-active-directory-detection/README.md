@@ -194,8 +194,9 @@ This behavior is a detection signal and does not by itself prove that an actual 
 
 [`AD-007-potential-brute-force.spl`](detections/AD-007-potential-brute-force.spl)
 
+### Evidence
 
-06-active-directory-detection/screenshots/AD-007-potential-brute-force.png
+![AD-007 — Potential Brute Force](screenshots/AD-007-potential-brute-force.spl.png)
 
 ## Skills Demonstrated
 
