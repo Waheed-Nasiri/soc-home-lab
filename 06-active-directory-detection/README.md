@@ -175,6 +175,7 @@ Identify repeated failed logons that may indicate a potential brute-force attemp
 - **Detection window:** 15 minutes
 - **Threshold:** At least 5 failed attempts grouped by account and source IP address.
 
+
 ### Detection Logic
 
 The SPL query groups failed logon events by account and source IP address, counts the attempts, and returns groups with at least five failures within the search window.
@@ -193,10 +194,10 @@ This behavior is a detection signal and does not by itself prove that an actual 
 
 [`AD-007-potential-brute-force.spl`](detections/AD-007-potential-brute-force.spl)
 
-
 ### Evidence
 
 ![AD-007 — Potential Brute Force](screenshots/AD-007-potential-brute-force.png)
+
 
 ## Skills Demonstrated
 
