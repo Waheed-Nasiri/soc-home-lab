@@ -195,7 +195,7 @@ This behavior is a detection signal and does not by itself prove that an actual 
 [`AD-007-potential-brute-force.spl`](detections/AD-007-potential-brute-force.spl)
 
 
-
+06-active-directory-detection/screenshots/AD-007-potential-brute-force.png
 
 ## Skills Demonstrated
 
