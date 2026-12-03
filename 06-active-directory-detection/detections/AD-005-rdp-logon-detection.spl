@@ -1,0 +1,10 @@
+index=* EventCode=4624 earliest=-24h latest=now
+| search host="W10-1"
+| regex _raw="Type d'ouverture de session.{0,30}10([^0-9]|$)"
+| rex field=_raw "Nouvelle ouverture de session :(?s).{0,300}?Nom du compte\s*:\s*(?<account>[^\r\n]+)"
+| rex field=_raw "Adresse du réseau source.{0,100}?(?<source_ip>\d{1,3}(?:\.\d{1,3}){3})"
+| eval detection="AD-005 - RDP Logon Detection"
+| eval severity="Medium"
+| eval logon_type=10
+| table _time host account source_ip logon_type detection severity
+| sort 0 - _time
