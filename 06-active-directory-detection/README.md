@@ -84,6 +84,103 @@ The screenshot shows the AD-004 alert after successful automatic triggering in S
 
 ![AD-004 Triggered Alert](screenshots/AD-004-triggered-alert.png)
 
+## AD-005 — RDP Logon Detection
+
+### Objective
+
+Identify successful Remote Desktop Protocol (RDP) logons on the monitored Windows endpoint.
+
+### Event of Interest
+
+- **Windows Security Event ID:** 4624
+- **Description:** An account was successfully logged on.
+- **Logon Type:** 10 — RemoteInteractive (RDP)
+
+### Detection Logic
+
+The SPL query filters successful logon events on `W10-1` and identifies Logon Type 10. It extracts the account and source IP address where available.
+
+### Severity
+
+Medium.
+
+### Validation
+
+The detection query was tested in the lab using a successful RDP logon event.
+
+### Detection Query
+
+[`AD-005-rdp-logon-detection.spl`](detections/AD-005-rdp-logon-detection.spl)
+
+---
+
+## AD-006 — Failed Logon Detection
+
+### Objective
+
+Identify failed Windows authentication attempts for investigation.
+
+### Event of Interest
+
+- **Windows Security Event ID:** 4625
+- **Description:** An account failed to log on.
+
+### Detection Logic
+
+The SPL query searches failed logon events on `W10-1` and extracts the account and source IP address where available.
+
+### Severity
+
+Low.
+
+### Investigation Workflow
+
+1. Identify the affected account and endpoint.
+2. Review the source IP address when available.
+3. Examine the event details and failure reason.
+4. Correlate repeated failures with other authentication activity.
+5. Determine whether the activity is expected or suspicious.
+
+### Validation
+
+The query was tested against available Event ID 4625 records in the lab. The search time range must be appropriate for the available event data.
+
+### Detection Query
+
+[`AD-006-failed-logon-detection.spl`](detections/AD-006-failed-logon-detection.spl)
+
+---
+
+## AD-007 — Potential Brute Force Detection
+
+### Objective
+
+Identify repeated failed logons that may indicate a potential brute-force attempt.
+
+### Event of Interest
+
+- **Windows Security Event ID:** 4625
+- **Detection window:** 15 minutes
+- **Threshold:** At least 5 failed attempts grouped by account and source IP address.
+
+### Detection Logic
+
+The SPL query groups failed logon events by account and source IP address, counts the attempts, and returns groups with at least five failures within the search window.
+
+### Severity
+
+Medium.
+
+### Validation
+
+During controlled lab testing, 13 failed logon attempts were observed, exceeding the configured threshold of five attempts.
+
+This behavior is a detection signal and does not by itself prove that an actual attack occurred.
+
+### Detection Query
+
+[`AD-007-potential-brute-force.spl`](detections/AD-007-potential-brute-force.spl)
+
 
 ## Skills Demonstrated
 
