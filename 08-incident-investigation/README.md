@@ -121,6 +121,11 @@ Ce laboratoire démontre l’utilisation de Splunk pour analyser les échecs d�
 
 Le test a généré 13 échecs de connexion, dépassant le seuil configuré de cinq. Des corrélations supplémentaires et une analyse du contexte seraient nécessaires pour déterminer si cette activité correspond à une attaque réelle.
 
+## Détection associée
+
+Cette investigation s’appuie sur la règle de détection AD-007 déjà créée et testée dans le laboratoire :
+
+[Consulter la règle AD-007 — Détection d’une potentielle attaque par force brute](../06-active-directory-detection/detections/AD-007-potential-brute-force.spl)
 ## 10. Compétences démontrées
 
 - Utilisation de Splunk SPL pour l’investigation
