@@ -24,6 +24,16 @@ The dashboard provides an overview of authentication activity, failed logons, an
 
 ## Dashboard Panels
 
+## Dashboard Screenshots
+
+### SOC Overview Dashboard — Metrics and Charts
+
+![SOC Overview Dashboard - Metrics and Charts](SOC-Overview-Dashboard-1.png)
+
+### SOC Overview Dashboard — Investigation Tables
+
+![SOC Overview Dashboard - Investigation Tables](SOC-Overview-Dashboard-2.png)
+
 ### 1. Failed Logons
 
 Monitors Windows Event ID `4625` to track failed authentication attempts.
